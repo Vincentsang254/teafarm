@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174d3b">
+<title>Lobke — Tea Plucking Manager</title>
+<style>
+:root{--green:#174d3b;--green2:#24664f;--lime:#d9ed9b;--bg:#f4f7f3;--card:#fff;--ink:#1d2b24;--muted:#718078;--line:#e2e9e3;--red:#b83b3b;--shadow:0 8px 24px rgba(25,65,46,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--green),#286c50);color:white;padding:24px max(18px,calc((100% - 1100px)/2)) 28px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:24px;font-weight:900}
+h1{font-size:25px;margin:0;letter-spacing:.2px}header p{margin:5px 0 0;color:#d9e9df;font-size:13px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 40px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.month-control{display:flex;align-items:center;gap:9px}.month-control label{font-size:13px;color:var(--muted);font-weight:650}
+input,select,button{font:inherit}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #24664f18}
+.month-control input{width:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8f0e9;color:var(--green)}button.danger{background:#fff0ef;color:var(--red)}button:active{transform:translateY(1px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}
+.stat .label{font-size:12px;color:var(--muted);font-weight:650}.stat .value{font-size:clamp(20px,3vw,27px);font-weight:800;margin-top:7px;color:var(--green)}.stat small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+h2{font-size:17px;margin:0 0 15px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;color:#56665d;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.form-total{background:#edf5ee;border-radius:11px;padding:12px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:750}
+.form-buttons{display:flex;gap:8px}.form-buttons button{flex:1}
+.table-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.table-head h2{margin:0}.filters{display:flex;gap:8px}.filters input{max-width:190px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fafcf9}td strong{color:var(--green)}
+.row-actions{display:flex;gap:5px}.row-actions button{font-size:11px;padding:6px 9px}
+.empty{text-align:center;color:var(--muted);padding:28px 8px;font-size:13px}
+.note{margin-top:14px;padding:12px;border-radius:10px;background:#f6f8f5;color:var(--muted);font-size:12px;line-height:1.5}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+@media(max-width:480px){header{padding:20px 16px}.toolbar{align-items:flex-start}.month-control{width:100%;justify-content:space-between}.month-control input{flex:1;max-width:190px}.actions{width:100%}.actions button{flex:1}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:20px}.panel{padding:14px}.filters{width:100%}.filters input{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">L</div><div><h1>Lobke</h1><p>Tea plucking & monthly payment records</p></div></div>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="month-control"><label for="monthFilter">PAYMENT MONTH</label><input id="monthFilter" type="month"></div>
+    <div class="actions">
+      <button class="secondary" id="exportCsv">Export CSV</button>
+      <button class="secondary" id="backupBtn">Back up data</button>
+      <button class="secondary" id="restoreBtn">Restore backup</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <section class="stats">
+    <div class="stat"><div class="label">TOTAL KILOGRAMS</div><div class="value" id="totalKg">0.00 kg</div><small>For selected month</small></div>
+    <div class="stat"><div class="label">TOTAL PLUCKING PAYMENT</div><div class="value" id="totalPay">KSh 0.00</div><small>For selected month</small></div>
+    <div class="stat"><div class="label">PLUCKING RECORDS</div><div class="value" id="recordCount">0</div><small>Entries for selected month</small></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2 id="formTitle">Record tea plucking</h2>
+      <form id="entryForm">
+        <div class="field"><label for="plucker">PLUCKER / WORKER NAME</label><input id="plucker" required maxlength="70" placeholder="e.g. Mary Wanjiku"></div>
+        <div class="grid2">
+          <div class="field"><label for="date">DATE</label><input id="date" type="date" required></div>
+          <div class="field"><label for="kg">KILOGRAMS (KG)</label><input id="kg" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+        </div>
+        <div class="field"><label for="rate">PRICE PER KILO (KSh)</label><input id="rate" type="number" min="0" step="0.01" required placeholder="e.g. 25"></div>
+        <div class="form-total"><span>Calculated payment</span><span id="calculated">KSh 0.00</span></div>
+        <div class="field"><label for="notes">NOTES (OPTIONAL)</label><input id="notes" maxlength="120" placeholder="Optional details"></div>
+        <div class="form-buttons"><button type="submit" id="saveBtn">Save record</button><button type="button" class="secondary" id="cancelEdit" hidden>Cancel</button></div>
+      </form>
+      <div class="note">Payment is calculated automatically: kilograms plucked × price per kilogram. You can use a different rate for each record if the buying price changes.</div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head"><h2>Plucking records</h2><div class="filters"><input id="search" type="search" placeholder="Search worker..."></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Worker</th><th>Kg</th><th>Rate / kg</th><th>Payment</th><th>Actions</th></tr></thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+        <div class="empty" id="emptyState">No plucking records for this month yet. Add your first record using the form.</div>
+      </div>
+    </section>
+  </div>
+  <div class="footer">Lobke works offline. Your records are saved in this browser on this device.</div>
+</main>
+<script>
+(() => {
+  const STORAGE_KEY = 'lobke_tea_plucking_records_v1';
+  const $ = id => document.getElementById(id);
+  const money = n => 'KSh ' + Number(n || 0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const today = new Date();
+  const localDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const monthNow = localDate(today).slice(0,7);
+  let records = [];
+  let editingId = null;
+
+  try { records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(records)) records = []; }
+  catch { records = []; }
+
+  $('monthFilter').value = monthNow;
+  $('date').value = localDate(today);
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+    catch { alert('Could not save data. Your device storage may be full. Please back up your records.'); }
+  }
+  function paymentForForm() {
+    const kg = Number($('kg').value) || 0;
+    const rate = Number($('rate').value) || 0;
+    $('calculated').textContent = money(kg * rate);
+  }
+  function resetForm() {
+    editingId = null;
+    $('entryForm').reset();
+    $('date').value = localDate(today);
+    $('formTitle').textContent = 'Record tea plucking';
+    $('saveBtn').textContent = 'Save record';
+    $('cancelEdit').hidden = true;
+    paymentForForm();
+  }
+  function render() {
+    const month = $('monthFilter').value;
+    const query = $('search').value.trim().toLowerCase();
+    const monthRecords = records.filter(r => r.date && r.date.slice(0,7) === month);
+    const visible = monthRecords.filter(r => (r.plucker || '').toLowerCase().includes(query)).sort((a,b) => b.date.localeCompare(a.date));
+    const kgTotal = monthRecords.reduce((s,r) => s + Number(r.kg),0);
+    const payTotal = monthRecords.reduce((s,r) => s + Number(r.kg)*Number(r.rate),0);
+    $('totalKg').textContent = kgTotal.toLocaleString('en-KE',{maximumFractionDigits:2}) + ' kg';
+    $('totalPay').textContent = money(payTotal);
+    $('recordCount').textContent = monthRecords.length.toLocaleString('en-KE');
+    $('recordsBody').innerHTML = '';
+    $('emptyState').style.display = visible.length ? 'none' : 'block';
+    visible.forEach(r => {
+      const tr = document.createElement('tr');
+      const cells = [r.date, r.plucker, Number(r.kg).toLocaleString('en-KE',{maximumFractionDigits:2}), money(r.rate), money(Number(r.kg)*Number(r.rate))];
+      cells.forEach((v,i) => { const td=document.createElement('td'); if(i===4){const strong=document.createElement('strong');strong.textContent=v;td.appendChild(strong)}else td.textContent=v;tr.appendChild(td); });
+      const td=document.createElement('td');td.className='row-actions';
+      const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.type='button';edit.addEventListener('click',()=>editRecord(r.id));
+      const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.type='button';del.addEventListener('click',()=>deleteRecord(r.id));
+      td.append(edit,del);tr.appendChild(td);$('recordsBody').appendChild(tr);
+    });
+  }
+  function editRecord(id) {
+    const r=records.find(x=>x.id===id); if(!r)return;
+    editingId=id;$('plucker').value=r.plucker;$('date').value=r.date;$('kg').value=r.kg;$('rate').value=r.rate;$('notes').value=r.notes||'';
+    $('formTitle').textContent='Edit plucking record';$('saveBtn').textContent='Update record';$('cancelEdit').hidden=false;paymentForForm();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function deleteRecord(id) {
+    const r=records.find(x=>x.id===id);if(!r)return;
+    if(!confirm(`Delete the plucking record for ${r.plucker} on ${r.date}?`))return;
+    records=records.filter(x=>x.id!==id);persist();render();if(editingId===id)resetForm();
+  }
+  $('entryForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const plucker=$('plucker').value.trim(),date=$('date').value,kg=Number($('kg').value),rate=Number($('rate').value);
+    if(!plucker||!date||!Number.isFinite(kg)||kg<=0||!Number.isFinite(rate)||rate<0){alert('Please enter a worker name, date, valid kilograms and a valid price per kilo.');return;}
+    const item={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,plucker,date,kg,rate,notes:$('notes').value.trim()};
+    if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.push(item);
+    persist();$('monthFilter').value=date.slice(0,7);$('search').value='';resetForm();render();
+  });
+  $('kg').addEventListener('input',paymentForForm);$('rate').addEventListener('input',paymentForForm);
+  $('cancelEdit').addEventListener('click',resetForm);
+  $('monthFilter').addEventListener('change',render);$('search').addEventListener('input',render);
+
+  $('exportCsv').addEventListener('click',()=>{
+    const month=$('monthFilter').value;
+    const rows=records.filter(r=>r.date.slice(0,7)===month);
+    if(!rows.length){alert('There are no records to export for this month.');return;}
+    const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const csv=[['Date','Worker','Kilograms','Price per kg (KSh)','Payment (KSh)','Notes'],...rows.map(r=>[r.date,r.plucker,r.kg,r.rate,(Number(r.kg)*Number(r.rate)).toFixed(2),r.notes||''])].map(row=>row.map(quote).join(',')).join('\r\n');
+    download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`lobke-${month}.csv`);
+  });
+  $('backupBtn').addEventListener('click',()=>{
+    download(new Blob([JSON.stringify({app:'Lobke',version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'}),`lobke-backup-${localDate(today)}.json`);
+  });
+  $('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
+  $('restoreFile').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.records;
+      if(!Array.isArray(incoming)||!incoming.every(r=>r&&r.date&&r.plucker!==undefined&&Number.isFinite(Number(r.kg))&&Number.isFinite(Number(r.rate))))throw new Error('Invalid backup');
+      if(!confirm(`Restore ${incoming.length} records? This will replace the records currently stored on this device.`))return;
+      records=incoming.map(r=>({...r,id:r.id||`${Date.now()}-${Math.random()}`}));persist();resetForm();render();alert('Backup restored successfully.');
+    }catch{alert('Could not restore this file. Please select a valid Lobke JSON backup.');}
+    finally{e.target.value='';}
+  });
+  function download(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  render();
+})();
+</script>
+</body>
+</html>
