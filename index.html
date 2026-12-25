@@ -1,200 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174d3b">
-<title>Lobke — Tea Plucking Manager</title>
-<style>
-:root{--green:#174d3b;--green2:#24664f;--lime:#d9ed9b;--bg:#f4f7f3;--card:#fff;--ink:#1d2b24;--muted:#718078;--line:#e2e9e3;--red:#b83b3b;--shadow:0 8px 24px rgba(25,65,46,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,var(--green),#286c50);color:white;padding:24px max(18px,calc((100% - 1100px)/2)) 28px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:24px;font-weight:900}
-h1{font-size:25px;margin:0;letter-spacing:.2px}header p{margin:5px 0 0;color:#d9e9df;font-size:13px}
-main{max-width:1100px;margin:22px auto;padding:0 16px 40px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.month-control{display:flex;align-items:center;gap:9px}.month-control label{font-size:13px;color:var(--muted);font-weight:650}
-input,select,button{font:inherit}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #24664f18}
-.month-control input{width:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--green);color:white}
-button.secondary{background:#e8f0e9;color:var(--green)}button.danger{background:#fff0ef;color:var(--red)}button:active{transform:translateY(1px)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}
-.stat .label{font-size:12px;color:var(--muted);font-weight:650}.stat .value{font-size:clamp(20px,3vw,27px);font-weight:800;margin-top:7px;color:var(--green)}.stat small{color:var(--muted)}
-.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-h2{font-size:17px;margin:0 0 15px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;color:#56665d;margin-bottom:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
-.form-total{background:#edf5ee;border-radius:11px;padding:12px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:750}
-.form-buttons{display:flex;gap:8px}.form-buttons button{flex:1}
-.table-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.table-head h2{margin:0}.filters{display:flex;gap:8px}.filters input{max-width:190px}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fafcf9}td strong{color:var(--green)}
-.row-actions{display:flex;gap:5px}.row-actions button{font-size:11px;padding:6px 9px}
-.empty{text-align:center;color:var(--muted);padding:28px 8px;font-size:13px}
-.note{margin-top:14px;padding:12px;border-radius:10px;background:#f6f8f5;color:var(--muted);font-size:12px;line-height:1.5}
-.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
-@media(max-width:480px){header{padding:20px 16px}.toolbar{align-items:flex-start}.month-control{width:100%;justify-content:space-between}.month-control input{flex:1;max-width:190px}.actions{width:100%}.actions button{flex:1}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:20px}.panel{padding:14px}.filters{width:100%}.filters input{max-width:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d3b">
+  <meta name="description" content="Lobke is an offline tea plucking record keeping app for recording kilograms plucked and estimating monthly plucking payments.">
+  <title>Lobke – Tea Plucking Management</title>
+  <style>
+    :root {
+      --green: #174d3b;
+      --green-light: #24664f;
+      --lime: #d9ed9b;
+      --page: #f5f8f5;
+      --ink: #203128;
+      --muted: #66766d;
+      --line: #e1e9e2;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--green-light); }
+    .hero {
+      color: white;
+      background: linear-gradient(135deg, #123b2e, #287052);
+      padding: 30px 20px 66px;
+    }
+    .nav, .hero-inner, main, footer {
+      width: min(100% - 40px, 960px);
+      margin-inline: auto;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; }
+    .brand-mark {
+      width: 43px; height: 43px; border-radius: 13px;
+      display: grid; place-items: center;
+      color: var(--green); background: var(--lime);
+      font-size: 24px; font-weight: 900;
+    }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: #e4f0e8; text-decoration: none; font-size: 14px; }
+    .nav-links a:hover { color: var(--lime); }
+    .hero-inner { padding-top: 62px; }
+    .eyebrow {
+      color: var(--lime); font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1.8px;
+    }
+    h1 { font-size: clamp(36px, 7vw, 58px); line-height: 1.08; margin: 12px 0; }
+    .hero-inner p { max-width: 650px; color: #e0ebe4; font-size: 18px; margin: 15px 0 0; }
+    .tagline { font-size: 14px !important; font-weight: 700; color: var(--lime) !important; }
+    main { padding: 36px 0 56px; }
+    .intro {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 17px; padding: 25px 27px; margin-top: -63px;
+      position: relative; box-shadow: 0 12px 35px rgba(18,59,46,.08);
+    }
+    section { padding-top: 36px; scroll-margin-top: 20px; }
+    h2 { color: var(--green); font-size: 25px; margin: 0 0 12px; }
+    h3 { color: var(--green); font-size: 17px; margin: 22px 0 7px; }
+    p { margin: 9px 0 14px; }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px; margin-top: 19px;
+    }
+    .feature {
+      background: white; border: 1px solid var(--line);
+      border-radius: 13px; padding: 17px;
+    }
+    .feature strong { color: var(--green); display: block; margin-bottom: 3px; }
+    .feature span { color: var(--muted); font-size: 14px; }
+    .notice {
+      border-left: 4px solid #a6c76b; background: #edf4e7;
+      border-radius: 0 12px 12px 0; padding: 18px 20px; margin-top: 16px;
+    }
+    .notice h3 { margin-top: 0; }
+    .policy {
+      background: white; border: 1px solid var(--line);
+      border-radius: 16px; padding: 25px 27px;
+    }
+    .date { color: var(--muted); font-size: 13px; }
+    .contact {
+      background: var(--green); color: white; border-radius: 16px;
+      padding: 25px 27px; margin-top: 36px;
+    }
+    .contact h2 { color: white; }
+    .contact a { color: var(--lime); }
+    footer {
+      border-top: 1px solid var(--line); padding: 22px 0 30px;
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+    footer a { margin: 0 8px; text-decoration: none; }
+    @media (max-width: 600px) {
+      .nav, .hero-inner, main, footer { width: min(100% - 30px, 960px); }
+      .hero { padding-top: 22px; }
+      .hero-inner { padding-top: 45px; }
+      .nav-links { gap: 14px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .intro, .policy, .contact { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="logo">L</div><div><h1>Lobke</h1><p>Tea plucking & monthly payment records</p></div></div>
-</header>
-<main>
-  <div class="toolbar">
-    <div class="month-control"><label for="monthFilter">PAYMENT MONTH</label><input id="monthFilter" type="month"></div>
-    <div class="actions">
-      <button class="secondary" id="exportCsv">Export CSV</button>
-      <button class="secondary" id="backupBtn">Back up data</button>
-      <button class="secondary" id="restoreBtn">Restore backup</button>
-      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark">L</span><span>Lobke</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-inner">
+      <div class="eyebrow">Tea Plucking Management</div>
+      <h1>Lobke</h1>
+      <p>Simple tea plucking records, organized. Lobke is an offline record keeping app that helps users record tea plucking quantities, set the price per kilogram, and calculate estimated plucking payments.</p>
+      <p class="tagline">Your Tea Plucking, Clearly Recorded.</p>
     </div>
-  </div>
+  </header>
 
-  <section class="stats">
-    <div class="stat"><div class="label">TOTAL KILOGRAMS</div><div class="value" id="totalKg">0.00 kg</div><small>For selected month</small></div>
-    <div class="stat"><div class="label">TOTAL PLUCKING PAYMENT</div><div class="value" id="totalPay">KSh 0.00</div><small>For selected month</small></div>
-    <div class="stat"><div class="label">PLUCKING RECORDS</div><div class="value" id="recordCount">0</div><small>Entries for selected month</small></div>
-  </section>
+  <main>
+    <div class="intro">
+      <h2 id="about">About Lobke</h2>
+      <p>Lobke is a tea plucking record keeping application designed to help tea growers, pluckers, and farm managers organize daily plucking information. It provides a simple way to record kilograms plucked and the price per kilogram, then calculate the corresponding payment amount and monthly totals.</p>
+      <p>Lobke is designed to work offline. Records entered into the app are stored locally on the device, so an internet connection is not required for its core record keeping features.</p>
+    </div>
 
-  <div class="layout">
-    <section class="panel">
-      <h2 id="formTitle">Record tea plucking</h2>
-      <form id="entryForm">
-        <div class="field"><label for="plucker">PLUCKER / WORKER NAME</label><input id="plucker" required maxlength="70" placeholder="e.g. Mary Wanjiku"></div>
-        <div class="grid2">
-          <div class="field"><label for="date">DATE</label><input id="date" type="date" required></div>
-          <div class="field"><label for="kg">KILOGRAMS (KG)</label><input id="kg" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
-        </div>
-        <div class="field"><label for="rate">PRICE PER KILO (KSh)</label><input id="rate" type="number" min="0" step="0.01" required placeholder="e.g. 25"></div>
-        <div class="form-total"><span>Calculated payment</span><span id="calculated">KSh 0.00</span></div>
-        <div class="field"><label for="notes">NOTES (OPTIONAL)</label><input id="notes" maxlength="120" placeholder="Optional details"></div>
-        <div class="form-buttons"><button type="submit" id="saveBtn">Save record</button><button type="button" class="secondary" id="cancelEdit" hidden>Cancel</button></div>
-      </form>
-      <div class="note">Payment is calculated automatically: kilograms plucked × price per kilogram. You can use a different rate for each record if the buying price changes.</div>
-    </section>
-
-    <section class="panel">
-      <div class="table-head"><h2>Plucking records</h2><div class="filters"><input id="search" type="search" placeholder="Search worker..."></div></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>Worker</th><th>Kg</th><th>Rate / kg</th><th>Payment</th><th>Actions</th></tr></thead>
-          <tbody id="recordsBody"></tbody>
-        </table>
-        <div class="empty" id="emptyState">No plucking records for this month yet. Add your first record using the form.</div>
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">What Lobke Does</h2>
+      <p>Use Lobke to keep tea plucking information organized in one place.</p>
+      <div class="feature-grid">
+        <div class="feature"><strong>Record tea plucking</strong><span>Enter the plucker or worker name, date, and kilograms collected.</span></div>
+        <div class="feature"><strong>Set price per kilogram</strong><span>Enter the applicable price for each plucking record.</span></div>
+        <div class="feature"><strong>Calculate payments</strong><span>Automatically calculate the estimated amount using kilograms multiplied by the price per kilogram.</span></div>
+        <div class="feature"><strong>View monthly totals</strong><span>See the total kilograms recorded and estimated plucking payments for a selected month.</span></div>
+        <div class="feature"><strong>Manage records</strong><span>Review, search, edit, and delete plucking entries.</span></div>
+        <div class="feature"><strong>Export and back up</strong><span>Export monthly records and create a backup for safekeeping.</span></div>
       </div>
     </section>
-  </div>
-  <div class="footer">Lobke works offline. Your records are saved in this browser on this device.</div>
-</main>
-<script>
-(() => {
-  const STORAGE_KEY = 'lobke_tea_plucking_records_v1';
-  const $ = id => document.getElementById(id);
-  const money = n => 'KSh ' + Number(n || 0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const today = new Date();
-  const localDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const monthNow = localDate(today).slice(0,7);
-  let records = [];
-  let editingId = null;
 
-  try { records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(records)) records = []; }
-  catch { records = []; }
+    <section>
+      <div class="notice">
+        <h3>Important notice</h3>
+        <p><strong>No real payments or financial transactions are involved.</strong> Lobke is a record keeping and calculation tool only. It does not pay pluckers, transfer money, process payments, connect to bank accounts, or verify that a payment has been made.</p>
+        <p>Payment amounts shown in Lobke are estimates based on the kilograms and price per kilogram entered by the user. Please check the recorded quantities, applicable rates, and actual payment arrangements independently. Lobke cannot verify the accuracy of entries or confirm that money has been received or paid.</p>
+        <p>Lobke is a tea plucking record keeping tool. It does not replace professional accounting, payroll, tax, or financial services.</p>
+      </div>
+    </section>
 
-  $('monthFilter').value = monthNow;
-  $('date').value = localDate(today);
+    <section id="privacy" class="policy">
+      <h2>Privacy Policy</h2>
+      <p class="date">Effective date: December 26, 2026 &nbsp; | &nbsp; Last updated: December 26, 2026</p>
+      <p>Your privacy is important to us. This Privacy Policy explains how Lobke handles information when you use the application.</p>
 
-  function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
-    catch { alert('Could not save data. Your device storage may be full. Please back up your records.'); }
-  }
-  function paymentForForm() {
-    const kg = Number($('kg').value) || 0;
-    const rate = Number($('rate').value) || 0;
-    $('calculated').textContent = money(kg * rate);
-  }
-  function resetForm() {
-    editingId = null;
-    $('entryForm').reset();
-    $('date').value = localDate(today);
-    $('formTitle').textContent = 'Record tea plucking';
-    $('saveBtn').textContent = 'Save record';
-    $('cancelEdit').hidden = true;
-    paymentForForm();
-  }
-  function render() {
-    const month = $('monthFilter').value;
-    const query = $('search').value.trim().toLowerCase();
-    const monthRecords = records.filter(r => r.date && r.date.slice(0,7) === month);
-    const visible = monthRecords.filter(r => (r.plucker || '').toLowerCase().includes(query)).sort((a,b) => b.date.localeCompare(a.date));
-    const kgTotal = monthRecords.reduce((s,r) => s + Number(r.kg),0);
-    const payTotal = monthRecords.reduce((s,r) => s + Number(r.kg)*Number(r.rate),0);
-    $('totalKg').textContent = kgTotal.toLocaleString('en-KE',{maximumFractionDigits:2}) + ' kg';
-    $('totalPay').textContent = money(payTotal);
-    $('recordCount').textContent = monthRecords.length.toLocaleString('en-KE');
-    $('recordsBody').innerHTML = '';
-    $('emptyState').style.display = visible.length ? 'none' : 'block';
-    visible.forEach(r => {
-      const tr = document.createElement('tr');
-      const cells = [r.date, r.plucker, Number(r.kg).toLocaleString('en-KE',{maximumFractionDigits:2}), money(r.rate), money(Number(r.kg)*Number(r.rate))];
-      cells.forEach((v,i) => { const td=document.createElement('td'); if(i===4){const strong=document.createElement('strong');strong.textContent=v;td.appendChild(strong)}else td.textContent=v;tr.appendChild(td); });
-      const td=document.createElement('td');td.className='row-actions';
-      const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.type='button';edit.addEventListener('click',()=>editRecord(r.id));
-      const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.type='button';del.addEventListener('click',()=>deleteRecord(r.id));
-      td.append(edit,del);tr.appendChild(td);$('recordsBody').appendChild(tr);
-    });
-  }
-  function editRecord(id) {
-    const r=records.find(x=>x.id===id); if(!r)return;
-    editingId=id;$('plucker').value=r.plucker;$('date').value=r.date;$('kg').value=r.kg;$('rate').value=r.rate;$('notes').value=r.notes||'';
-    $('formTitle').textContent='Edit plucking record';$('saveBtn').textContent='Update record';$('cancelEdit').hidden=false;paymentForForm();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  function deleteRecord(id) {
-    const r=records.find(x=>x.id===id);if(!r)return;
-    if(!confirm(`Delete the plucking record for ${r.plucker} on ${r.date}?`))return;
-    records=records.filter(x=>x.id!==id);persist();render();if(editingId===id)resetForm();
-  }
-  $('entryForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const plucker=$('plucker').value.trim(),date=$('date').value,kg=Number($('kg').value),rate=Number($('rate').value);
-    if(!plucker||!date||!Number.isFinite(kg)||kg<=0||!Number.isFinite(rate)||rate<0){alert('Please enter a worker name, date, valid kilograms and a valid price per kilo.');return;}
-    const item={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,plucker,date,kg,rate,notes:$('notes').value.trim()};
-    if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.push(item);
-    persist();$('monthFilter').value=date.slice(0,7);$('search').value='';resetForm();render();
-  });
-  $('kg').addEventListener('input',paymentForForm);$('rate').addEventListener('input',paymentForForm);
-  $('cancelEdit').addEventListener('click',resetForm);
-  $('monthFilter').addEventListener('change',render);$('search').addEventListener('input',render);
+      <h3>1. Information handled by Lobke</h3>
+      <p>Depending on how you use the app, you may enter information such as:</p>
+      <ul>
+        <li>Plucker or worker names</li>
+        <li>Dates of tea plucking</li>
+        <li>Kilograms of tea plucked</li>
+        <li>Price per kilogram</li>
+        <li>Calculated plucking payment amounts</li>
+        <li>Optional notes related to plucking records</li>
+      </ul>
 
-  $('exportCsv').addEventListener('click',()=>{
-    const month=$('monthFilter').value;
-    const rows=records.filter(r=>r.date.slice(0,7)===month);
-    if(!rows.length){alert('There are no records to export for this month.');return;}
-    const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-    const csv=[['Date','Worker','Kilograms','Price per kg (KSh)','Payment (KSh)','Notes'],...rows.map(r=>[r.date,r.plucker,r.kg,r.rate,(Number(r.kg)*Number(r.rate)).toFixed(2),r.notes||''])].map(row=>row.map(quote).join(',')).join('\r\n');
-    download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`lobke-${month}.csv`);
-  });
-  $('backupBtn').addEventListener('click',()=>{
-    download(new Blob([JSON.stringify({app:'Lobke',version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'}),`lobke-backup-${localDate(today)}.json`);
-  });
-  $('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
-  $('restoreFile').addEventListener('change',async e=>{
-    const file=e.target.files[0];if(!file)return;
-    try{
-      const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.records;
-      if(!Array.isArray(incoming)||!incoming.every(r=>r&&r.date&&r.plucker!==undefined&&Number.isFinite(Number(r.kg))&&Number.isFinite(Number(r.rate))))throw new Error('Invalid backup');
-      if(!confirm(`Restore ${incoming.length} records? This will replace the records currently stored on this device.`))return;
-      records=incoming.map(r=>({...r,id:r.id||`${Date.now()}-${Math.random()}`}));persist();resetForm();render();alert('Backup restored successfully.');
-    }catch{alert('Could not restore this file. Please select a valid Lobke JSON backup.');}
-    finally{e.target.value='';}
-  });
-  function download(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  render();
-})();
-</script>
+      <h3>2. How information is stored</h3>
+      <p>Lobke is designed to operate offline. Information entered into the app is stored locally on the device. The app does not require an online account or an app-operated server to record plucking information. The developer does not receive records through an app-operated online service.</p>
+
+      <h3>3. Personal information</h3>
+      <p>If you enter names or other information that identifies pluckers, workers, or other individuals, that information is stored as part of your local records. Avoid entering unnecessary sensitive personal information. You are responsible for ensuring that you have an appropriate reason and permission to record and use information about other people.</p>
+
+      <h3>4. Information sharing</h3>
+      <p>Lobke's offline record keeping design does not send your plucking records to the developer or share them through an app-operated server. If you choose to export or share a backup outside the app, that action is controlled by you and the sharing destination may handle the file under its own privacy practices.</p>
+
+      <h3>5. Internet access and device permissions</h3>
+      <p>The core record keeping features are designed to work without internet access. Device permissions, if any are required by a particular app build or the Android operating system, can be reviewed in your device's application settings.</p>
+
+      <h3>6. Data security</h3>
+      <p>Information stored locally is subject to the security of your device and its operating system. We recommend using a secure screen lock and keeping your device software updated. No electronic storage method can be guaranteed to be completely secure.</p>
+
+      <h3>7. Data retention and deletion</h3>
+      <p>Records remain on your device until you delete them within the app, clear the app's storage, or uninstall the app, depending on the app version and its storage implementation. Exported backups may remain wherever you save or share them. Clearing app data or uninstalling the app may permanently remove locally stored records. Keep a separate backup if you need to retain your information.</p>
+
+      <h3>8. Children's privacy</h3>
+      <p>Lobke is a productivity tool intended for people involved in tea farming and plucking record management. It is not designed for children, and users should not use it to collect unnecessary personal information from children.</p>
+
+      <h3>9. Changes to this Privacy Policy</h3>
+      <p>This Privacy Policy may be updated if the app's features, information handling practices, or applicable requirements change. Any updated version will be published on this webpage.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact Us</h2>
+      <p>We welcome feedback, suggestions, and privacy-related enquiries about Lobke.</p>
+      <p><strong>Lobke Support</strong></p>
+      <p>Email: <a href="mailto:wailerkch@gmail.com">wailerkch@gmail.com</a></p>
+      <p>Lobke – Tea Plucking Management</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Lobke</strong> &nbsp; Your Tea Plucking, Clearly Recorded.</p>
+    <p><a href="#about">About</a><a href="#privacy">Privacy Policy</a><a href="#contact">Contact</a></p>
+    <p>© 2026 Lobke. All rights reserved.</p>
+  </footer>
 </body>
 </html>
